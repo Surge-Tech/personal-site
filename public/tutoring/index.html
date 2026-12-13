@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math tutoring with Mr. B</title>
+<meta name="description" content="One-on-one tutoring in Algebra 1, Geometry, Algebra 2 and Trigonometry for high school students.">
+<link rel="canonical" href="https://nataani.dev/tutoring/">
+<meta property="og:title" content="Math tutoring with Mr. B">
+<meta property="og:description" content="One-on-one tutoring in Algebra 1, Geometry, Algebra 2 and Trigonometry for high school students.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nataani.dev/tutoring/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Kalam:wght@700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+
+:root {
+  --ink: #0b1120;
+  --soft: #475569;
+  --wall: #e6e8ff;      /* the periwinkle wall in the headshot */
+  --rule: #c5c9f7;      /* graph paper lines */
+  --teal: #0f766e;
+  --teal-bright: #2bc4b4;
+  --square: 32px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 1.125rem/1.6 "Space Grotesk", "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
+p { max-width: 62ch; text-wrap: pretty; }
+a { color: var(--teal); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.button { display: inline-block; padding: 0.8rem 1.4rem; border: 0; border-radius: 6px; background: var(--teal); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button:hover { background: #115e59; }
+.button:disabled { opacity: 0.6; cursor: wait; }
+
+
+.hero { background: var(--wall); padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.4rem; }
+.top a { color: var(--ink); font-weight: 700; }
+.top > a { text-decoration: none; font-size: 1.25rem; }
+.top div { display: flex; gap: clamp(1rem, 3vw, 2rem); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-top: clamp(1.5rem, 4vw, 3.5rem); }
+.hero p { margin-top: 1.3rem; }
+.hero .button { margin-top: 1.8rem; }
+
+/* The student's page. Type sits on the same squares that are drawn behind it. */
+.paper { background-color: #fff; background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: var(--square) var(--square); background-position: -1px -1px; box-shadow: 0 18px 40px -22px rgb(50 55 130 / 0.55); }
+.paper h2 { font-size: 1.15rem; line-height: 1.3; letter-spacing: 0; background: #fff; padding: 1.1rem var(--square); border-bottom: 1px solid var(--rule); }
+.paper ol { list-style: none; padding: var(--square); }
+.paper li { position: relative; min-height: calc(var(--square) * 1.5); }
+.line, .given { font: 400 2rem/calc(var(--square) * 1.5) "Gochi Hand", cursive; color: #1e3a8a; }
+.given { display: block; color: var(--ink); }
+.line { position: relative; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.line span { position: relative; display: inline-block; padding-inline: 0.5rem; margin-left: -0.5rem; border-radius: 6px; }
+.line:hover span { background: rgb(43 196 180 / 0.22); }
+.line svg { position: absolute; inset: -4px -14px; width: calc(100% + 28px); height: calc(100% + 8px); overflow: visible; display: none; animation: draw 0.6s ease-out both; }
+.line path { fill: none; stroke: var(--teal); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.solved .wrong svg { display: block; }
+.solved .line { cursor: default; }
+.solved .line:hover span { background: none; }
+.solved .after span { color: #94a3b8; }
+.tutor { position: absolute; left: 13.2rem; top: 0; font: 700 1.3rem/calc(var(--square) * 1.5) "Kalam", cursive; color: var(--teal); white-space: nowrap; display: none; }
+.solved .tutor { display: block; }
+.paper .reply { min-height: 7.4rem; max-width: none; margin: 0; padding: 1rem var(--square); font-size: 1.05rem; line-height: 1.55; background: #fff; border-top: 1px solid var(--rule); }
+.linkish { border: 0; background: none; padding: 0; font: inherit; color: var(--teal); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+@keyframes draw { from { clip-path: inset(-6px 100% -6px -6px); } to { clip-path: inset(-6px); } }
+
+section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+section > .wrap > h2 + p { margin-top: 1rem; }
+
+/* One hour, drawn to scale: 12 squares of five minutes */
+.hour { display: grid; grid-template-columns: 3fr 5fr 4fr; margin-top: 2.5rem; }
+.squares { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.squares i { aspect-ratio: 1; border: solid #fff; border-width: 0 2px 0 0; }
+.find i { background: var(--ink); }
+.work i { background: var(--teal-bright); }
+.prove i { background: #8b92ee; }
+.part h3 { margin-top: 1.1rem; }
+.part p { padding-right: 1.6rem; margin-top: 0.4rem; font-size: 1.05rem; }
+.part .when { color: var(--soft); font-size: 1rem; }
+
+.ruled { border-top: 1px solid var(--rule); }
+.ruled dl { display: grid; grid-template-columns: max-content 1fr; gap: 1.1rem clamp(1.5rem, 5vw, 4rem); margin-top: 2.2rem; align-items: baseline; }
+.price .cost { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; color: var(--teal); margin-top: 1rem; }
+dt { font-weight: 700; font-size: 1.4rem; letter-spacing: -0.015em; }
+.price dt { font-size: 1.125rem; letter-spacing: 0; }
+dd { margin: 0; max-width: 58ch; }
+.ruled dl + p { margin-top: 2rem; }
+
+.sample { background: var(--ink); color: #f8fafc; overflow: hidden; }
+.sample .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.sample p { margin-top: 1rem; }
+.sample .button { margin-top: 1.8rem; background: var(--teal-bright); color: var(--ink); }
+.sample .button:hover { background: #5eead4; }
+.sample :focus-visible { outline-color: #5eead4; }
+.sheets { position: relative; aspect-ratio: 1 / 0.98; }
+.sheets img { position: absolute; width: 62%; height: auto; display: block; }
+.sheets img:first-child { right: 0; top: 0; }
+.sheets img:last-child { left: 0; bottom: 0; box-shadow: 0 0 0 6px var(--ink); }
+
+.about .wrap { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.about img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.about p { margin-top: 1rem; }
+
+.ask { background: var(--wall); }
+form { background: #fff; border-radius: 10px; padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: 1.2rem; max-width: 820px; margin-top: 2rem; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.2rem; align-items: end; }
+label { font-weight: 700; display: grid; gap: 0.35rem; }
+input, select, textarea { width: 100%; font: inherit; font-weight: 400; color: inherit; padding: 0.65rem 0.8rem; border: 1px solid #7c86a0; border-radius: 6px; background: #fff; }
+textarea { resize: vertical; min-height: 7rem; }
+form .button { justify-self: start; }
+.form-note, .after-send { font-size: 1rem; color: var(--soft); max-width: none; }
+.trap { display: none; }
+#sent { font-weight: 700; }
+#sent.failed { color: #b91c1c; }
+#sent:empty { display: none; }
+footer { padding-block: 2rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: 1rem; }
+
+@media (max-width: 860px) {
+  .hero-grid, .sample .wrap, .about .wrap { grid-template-columns: minmax(0, 1fr); }
+  .about img { max-width: 260px; }
+  .hour { grid-template-columns: 1fr; gap: 2.2rem; }
+  .squares { grid-auto-columns: calc(100% / 12); }
+  .ruled dl { grid-template-columns: 1fr; gap: 0.2rem; }
+  dd + dt { margin-top: 1.1rem; }
+}
+@media (max-width: 480px) {
+  :root { --square: 26px; }
+  .line, .given { font-size: 1.65rem; }
+  .tutor { left: 10.4rem; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .line svg { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="top" aria-label="Main"><a href="/">Mr. B</a><div><a href="#price">Price</a><a href="#ask">Ask about tutoring</a></div></nav>
+    <div class="hero-grid">
+      <div>
+        <h1>Math tutoring that finds the line where it goes wrong</h1>
+        <p>A wrong answer often comes down to one small step. I help high school students find that step, understand it and stop repeating it.</p>
+        <p>One-on-one help with Algebra 1, Geometry, Algebra 2 and Trigonometry.</p>
+        <a class="button" href="#ask">Ask about tutoring</a>
+      </div>
+
+      <div class="paper" id="paper">
+        <h2>Try it: pick the line with the mistake</h2>
+        <ol>
+          <li><span class="given">5 − 2(x − 3) = 1</span></li>
+          <li><button class="line wrong" type="button" data-line="1"><span>5 − 2x − 6 = 1<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 3C30 0 3 8 3 21s28 17 52 16 43-8 42-19S72 2 46 5"/></svg></span></button><span class="tutor" aria-hidden="true">−2 × −3 = +6</span></li>
+          <li><button class="line after" type="button" data-line="2"><span>−2x − 1 = 1</span></button></li>
+          <li><button class="line after" type="button" data-line="3"><span>−2x = 2</span></button></li>
+          <li><button class="line after" type="button" data-line="4"><span>x = −1</span></button></li>
+        </ol>
+        <p class="reply" id="reply" aria-live="polite">The correct answer is x = 5. <button class="linkish" type="button" id="show">Show me the mistake</button></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>What happens in an hour</h2>
+      <p>Each square is five minutes.</p>
+      <div class="hour">
+        <div class="part find">
+          <div class="squares" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>Find the trouble</h3><p class="when">First 15 minutes</p>
+          <p>Your student tries a few problems while I watch how they work, not just what they get.</p>
+        </div>
+        <div class="part work">
+          <div class="squares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Work on that one thing</h3><p class="when">Next 25 minutes</p>
+          <p>We do one together, then your student does more with less and less help from me.</p>
+        </div>
+        <div class="part prove">
+          <div class="squares" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <h3>Check that it stuck</h3><p class="when">Last 20 minutes</p>
+          <p>They explain the mistakes in someone else’s work, then solve new problems on their own.</p>
+        </div>
+      </div>
+      <p style="margin-top:2.4rem">Afterward, you get a short note with what we covered, what’s clicking and what to practice before next time.</p>
+    </div>
+  </section>
+
+  <section class="ruled price" id="price">
+    <div class="wrap">
+      <h2>Price and details</h2>
+      <p class="cost">$25 for a 60-minute session</p>
+      <dl>
+        <dt>Where</dt><dd>Online, or in person at a public place in Wilmington, such as a library</dd>
+        <dt>Parents</dt><dd>You’re welcome to sit in on any session</dd>
+        <dt>Booking</dt><dd>One session at a time, with no contract</dd>
+        <dt>Canceling</dt><dd>Cancel at least a day ahead and you pay nothing</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ruled">
+    <div class="wrap">
+      <h2>Courses I tutor</h2>
+      <dl>
+        <dt>Algebra 1</dt><dd>Equations and inequalities, lines, systems, exponents, factoring and quadratics</dd>
+        <dt>Geometry</dt><dd>Proofs, congruent and similar triangles, right triangles, circles, area and volume</dd>
+        <dt>Algebra 2</dt><dd>Functions, polynomials, rational and radical equations, exponentials and logarithms</dd>
+        <dt>Trigonometry</dt><dd>The unit circle, graphs, identities, equations and solving triangles</dd>
+      </dl>
+      <p>Homework help and test review count too. Bring whatever is due.</p>
+    </div>
+  </section>
+
+  <section class="sample">
+    <div class="wrap">
+      <div>
+        <h2>See the kind of practice we use</h2>
+        <p>This pack covers solving linear equations, one of the first big topics in Algebra 1. It starts with a six-question check-in, so your student only does the pages they need.</p>
+        <p>It’s seven pages, free to print, and you don’t have to sign up for anything.</p>
+        <a class="button" href="linear-equations-practice-pack.pdf">Open the practice pack (PDF)</a>
+      </div>
+      <div class="sheets">
+        <img src="pack-skill.webp" width="720" height="932" alt="Practice page with a worked example about distributing a negative number">
+        <img src="pack-mistakes.webp" width="720" height="932" alt="Practice page where students find the mistake in four worked problems">
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <img src="/headshot.webp" width="800" height="1062" loading="lazy" alt="Nata’ani Bitselley-Romo smiling, wearing a teal and black checkered haori">
+      <div>
+        <h2>Hi, I’m Mr. B</h2>
+        <p>My full name is Nata’ani Bitselley-Romo. I’m studying mathematics at UNC Wilmington, and I’m working toward becoming a math teacher.</p>
+        <p>I also build software, and I make classroom games and math videos. I want students to see why a step works, because that’s what they’ll still have when the numbers change on the test.</p>
+        <p><a href="/">See my other work</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask" id="ask">
+    <div class="wrap">
+      <h2>Ask about tutoring</h2>
+      <form id="form" action="https://formspree.io/f/xbdwkzjo" method="post">
+        <input type="hidden" name="_subject" value="Tutoring question">
+        <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-note">If you’re under 18, please have a parent fill this in.</p>
+        <div class="pair">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label>Course<select name="course"><option>Algebra 1</option><option>Geometry</option><option>Algebra 2</option><option>Trigonometry</option><option>Something else</option></select></label>
+        <label>What’s been hard, and when could you meet?<textarea name="message" required></textarea></label>
+        <button class="button" type="submit">Send question</button>
+        <p class="after-send">Sending a question doesn’t book a session or commit you to anything. <a href="#price">See the price and details</a></p>
+        <p id="sent" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Nata’ani Bitselley-Romo</span><a href="/">nataani.dev</a></div></footer>
+
+<script>
+const paper = document.getElementById('paper')
+const reply = document.getElementById('reply')
+
+function solve() {
+  paper.classList.add('solved')
+  reply.innerHTML = 'That’s the one. −2 times −3 is +6, so line 1 should be <span style="white-space:nowrap">5 − 2x + 6 = 1</span>. Every line after it was done correctly. One sign changed the answer.'
+}
+paper.addEventListener('click', e => {
+  if (e.target.id === 'show') return solve()
+  const line = e.target.closest('.line')
+  if (!line || paper.classList.contains('solved')) return
+  if (line.dataset.line === '1') solve()
+  else reply.textContent = 'That line follows correctly from the one above it. Look higher up.'
+})
+
+// Same Formspree form as the contact section on the home page.
+const form = document.getElementById('form')
+const sent = document.getElementById('sent')
+form.addEventListener('submit', async e => {
+  e.preventDefault()
+  const button = form.querySelector('button')
+  button.disabled = true
+  button.textContent = 'Sending…'
+  sent.textContent = ''
+  let ok = false
+  try {
+    const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+    ok = res.ok
+  } catch {}
+  if (ok) form.reset()
+  sent.classList.toggle('failed', !ok)
+  sent.textContent = ok
+    ? 'Your question was sent. I’ll reply by email.'
+    : 'Your question wasn’t sent. Check your connection and try again. Everything you typed is still here.'
+  button.disabled = false
+  button.textContent = 'Send question'
+})
+</script>
+</body>
+</html>
