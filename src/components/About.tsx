@@ -1,90 +1,19 @@
-import { useTheme } from '../context/ThemeContext'
-
-function Headshot({ isDark }: { isDark: boolean }) {
-  return (
-    <div
-      className={`relative w-56 h-72 sm:w-64 sm:h-80 rounded-2xl overflow-hidden border-2 ${isDark ? 'border-teal-500/30 bg-navy-800' : 'border-teal-500/20 bg-slate-100'}`}
-    >
-      <img
-        src="/headshot.webp"
-        alt="Nata'ani Bitselley-Romo smiling, wearing a teal and black checkered haori"
-        width={800}
-        height={1062}
-        loading="lazy"
-        className="w-full h-full object-cover object-top"
-      />
-      {/* Teal corner accent */}
-      <div className="absolute bottom-0 right-0 w-16 h-16 bg-teal-500/20 rounded-tl-2xl" aria-hidden="true" />
-    </div>
-  )
-}
+import Skills from './Skills'
 
 export default function About() {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
-
-  const mutedText = isDark ? 'text-slate-400' : 'text-slate-600'
-  const headingText = isDark ? 'text-slate-100' : 'text-slate-900'
-  const cardBg = isDark ? 'bg-navy-800 border-navy-800' : 'bg-white border-slate-200'
-  const divider = isDark ? 'border-teal-500/20' : 'border-teal-500/30'
-
-  return (
-    <section
-      id="about"
-      className={`py-24 ${isDark ? 'bg-navy-950' : 'bg-slate-50'}`}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section label */}
-        <p className="section-label text-center mb-2">Who I Am</p>
-        <h2 className={`text-3xl sm:text-4xl font-bold text-center mb-16 ${headingText}`}>
-          About Me
-        </h2>
-
-        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-12 lg:gap-16">
-          {/* Photo */}
-          <div className="flex-shrink-0">
-            <Headshot isDark={isDark} />
-          </div>
-
-          {/* Bio + experience */}
-          <div className="flex-1 space-y-6">
-            <p className={`text-lg leading-relaxed ${mutedText}`}>
-              I&apos;m <span className={`font-semibold ${headingText}`}>Nata&apos;ani Bitselley-Romo</span> — educator, developer, and builder.
-              With experience that spans the classroom and the codebase, I bring a perspective most people
-              don&apos;t: the patience of a teacher and the precision of an engineer.
-            </p>
-            <p className={`text-lg leading-relaxed ${mutedText}`}>
-              I believe the best technology is technology that teaches, and the best lessons are the ones that
-              build something real. My background crosses education and software development — from designing
-              curriculum and supporting learners, to building embedded systems, full-stack apps, and everything
-              in between.
-            </p>
-            <p className={`text-lg leading-relaxed ${mutedText}`}>
-              I&apos;m driven by curiosity, motivated by impact, and always looking for the next problem worth
-              solving.
-            </p>
-
-            <div className={`border-t pt-6 ${divider}`}>
-              <p className="section-label mb-4">Background</p>
-              <div className="space-y-3">
-                {/* Work / education highlights — add real entries here */}
-                {[
-                  { label: 'Software Development', sub: 'A.A.S. Degree — Coastal Carolina Community College' },
-                  { label: 'Mathematics', sub: 'Currently pursuing B.A. — University of North Carolina at Wilmington' },
-                ].map(item => (
-                  <div key={item.label} className={`flex items-start gap-3 p-4 rounded-xl border ${cardBg}`}>
-                    <span className="mt-1 w-2 h-2 rounded-full bg-teal-500 flex-shrink-0" aria-hidden="true" />
-                    <div>
-                      <p className={`font-semibold ${headingText}`}>{item.label}</p>
-                      <p className={`text-sm ${mutedText}`}>{item.sub}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
+  return <section className="wrap split" id="about">
+    <div>
+      <h2>About me</h2>
+      <p>I’m studying mathematics at UNC Wilmington and working toward becoming a math teacher. I want students to see why a step works, because that’s what they’ll still have when the numbers change on the test.</p>
+      <p>I also have a degree in software development. I think the best technology is technology that teaches.</p>
+      <p>I also spent almost five years as a game master at an escape room, watching teams get stuck and deciding when to give a hint.</p>
+      <div className="links"><a href="/resume.pdf">Resume (PDF)</a></div>
+    </div>
+    <div>
+      <h3>Education</h3>
+      <p><strong>B.A. in Mathematics, in progress</strong><br/>University of North Carolina Wilmington</p>
+      <p><strong>A.A.S. in Software Development</strong><br/>Coastal Carolina Community College</p>
+      <Skills />
+    </div>
+  </section>
 }
